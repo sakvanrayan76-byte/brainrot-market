@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Brainrot Shop · Sign Up</title>
+
+    <style>
+        :root {
+            --primary: #22c55e;
+            --primary-dark: #16a34a;
+            --bg: #0f172a;
+            --card: rgba(15,23,42,0.96);
+            --text: #e5e7eb;
+            --muted: #9ca3af;
+            --border: rgba(148,163,184,0.35);
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, sans-serif;
+            background: radial-gradient(circle at top, #22c55e 0, #020617 45%, #000 100%);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .card {
+            background: var(--card);
+            padding: 30px;
+            border-radius: 18px;
+            width: 380px;
+            border: 1px solid var(--border);
+            box-shadow: 0 18px 45px rgba(15,23,42,0.85);
+        }
+
+        .card h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(55,65,81,0.9);
+            background: #020617;
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 1px var(--primary);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            border-radius: 999px;
+            background: var(--primary);
+            color: #022c22;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 15px;
+            box-shadow: 0 12px 30px rgba(34,197,94,0.6);
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .footer {
+            margin-top: 12px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .footer a {
+            color: #bbf7d0;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .error {
+            color: #fca5a5;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .success {
+            color: #bbf7d0;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h2>Create your account</h2>
+        <p>Sign up to start selling your brainrots and earning in £ GBP.</p>
+
+        <form id="signupForm">
+            <label>Email</label>
+            <input id="email" type="email" placeholder="you@example.com" required>
+
+            <label>Username</label>
+            <input id="username" type="text" placeholder="@brainrotlord" required>
+
+            <label>Password</label>
+            <input id="password" type="password" placeholder="••••••••" required>
+
+            <button class="btn" type="submit">Sign Up</button>
+
+            <div id="message"></div>
+        </form>
+
+        <div class="footer">
+            Already have an account? <a href="login.html">Login</a>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('signupForm');
+        const msg = document.getElementById('message');
+
+        function getUsers() {
+            return JSON.parse(localStorage.getItem('users') || '[]');
+        }
+
+        function saveUsers(users) {
+            localStorage.setItem('users', JSON.stringify(users));
+        }
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value.trim();
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+
+            let users = getUsers();
+
+            if (users.find(u => u.email === email)) {
+                msg.innerHTML = '<p class="error">Email already in use.</p>';
+                return;
+            }
+
+            if (users.find(u => u.username === username)) {
+                msg.innerHTML = '<p class="error">Username already taken.</p>';
+                return;
+            }
+
+            const newUser = { email, username, password };
+            users.push(newUser);
+            saveUsers(users);
+
+            localStorage.setItem('currentUser', JSON.stringify(newUser));
+
+            msg.innerHTML = '<p class="success">Account created! Redirecting...</p>';
+
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1000);
+        });
+    </script>
+
+</body>
+</html>

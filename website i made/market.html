@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Brainrot Shop · Marketplace</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: system-ui, sans-serif;
+            background: #020617;
+            color: #e5e7eb;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 40px;
+            background: #020617;
+            border-bottom: 1px solid rgba(148,163,184,0.25);
+        }
+
+        .logo-circle {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 20%, #facc15, #f97316 40%, #b91c1c 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 800;
+            color: #020617;
+        }
+
+        .nav-links a {
+            color: #9ca3af;
+            text-decoration: none;
+            margin-left: 18px;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #e5e7eb;
+        }
+
+        .layout {
+            padding: 40px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .empty-box {
+            background: rgba(15,23,42,0.7);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid rgba(148,163,184,0.25);
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .btn-primary {
+            padding: 12px 22px;
+            border-radius: 999px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .sell-fab {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: white;
+            font-size: 26px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .notice {
+            font-size: 13px;
+            color: #facc15;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="nav">
+        <div class="logo-circle">B</div>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="market.html">Marketplace</a>
+            <a href="sell.html">Sell</a>
+        </nav>
+    </header>
+
+    <main class="layout">
+        <h1>Marketplace</h1>
+        <p class="notice" id="authNotice"></p>
+        <p>All listings will appear here once users post them.</p>
+
+        <div class="empty-box">
+            <h2>No brainrots listed yet</h2>
+            <p>Be the first to post a brainrot and start earning £ GBP.</p>
+            <a href="sell.html"><button class="btn-primary">Sell your first brainrot</button></a>
+        </div>
+    </main>
+
+    <button class="sell-fab" onclick="window.location.href='sell.html'">+</button>
+
+    <script>
+        function getCurrentUser() {
+            return JSON.parse(localStorage.getItem('currentUser') || 'null');
+        }
+
+        const user = getCurrentUser();
+        const notice = document.getElementById('authNotice');
+
+        if (!user) {
+            notice.textContent = 'You are viewing as a guest. Login to post or manage listings.';
+        } else {
+            notice.textContent = 'Logged in as ' + user.username;
+        }
+    </script>
+
+</body>
+</html>

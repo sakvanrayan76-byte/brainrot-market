@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sell Brainrot</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: system-ui, sans-serif;
+            background: radial-gradient(circle at top, #1d4ed8 0, #020617 45%, #000 100%);
+            color: #e5e7eb;
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .card {
+            background: rgba(15,23,42,0.96);
+            padding: 30px;
+            border-radius: 18px;
+            width: 420px;
+            border: 1px solid rgba(148,163,184,0.35);
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(55,65,81,0.9);
+            background: #020617;
+            color: #e5e7eb;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            border-radius: 999px;
+            background: #22c55e;
+            color: #022c22;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #16a34a;
+        }
+
+        .footer {
+            margin-top: 10px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .footer a {
+            color: #bfdbfe;
+        }
+
+        .notice {
+            font-size: 13px;
+            color: #facc15;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h2>List a new brainrot</h2>
+        <p class="notice" id="authNotice"></p>
+        <p>Upload your pack, set a price, and add your payment link.</p>
+
+        <form id="sellForm">
+            <label>Brainrot name</label>
+            <input id="name" type="text" placeholder="Your Brainrot Name" required>
+
+            <label>Description</label>
+            <textarea id="desc" rows="3" placeholder="What’s inside?" required></textarea>
+
+            <label>Price (£)</label>
+            <input id="price" type="number" placeholder="7.50" required>
+
+            <label>File link</label>
+            <input id="file" type="text" placeholder="Google Drive / Dropbox link" required>
+
+            <label>Payment link (any)</label>
+            <input id="pay" type="text" placeholder="https://your-payment-link" required>
+
+            <button class="btn" type="submit">Post listing</button>
+        </form>
+
+        <div class="footer">
+            <a href="market.html">View marketplace</a>
+        </div>
+    </div>
+
+    <script>
+        function getCurrentUser() {
+            return JSON.parse(localStorage.getItem('currentUser') || 'null');
+        }
+
+        const user = getCurrentUser();
+        const notice = document.getElementById('authNotice');
+        const form = document.getElementById('sellForm');
+
+        if (!user) {
+            notice.textContent = 'You must be logged in to post a listing.';
+        } else {
+            notice.textContent = 'Posting as ' + user.username;
+        }
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (!user) {
+                alert('Please login first.');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            alert('Listing posted (demo only). In a real site this would save to a database.');
+            form.reset();
+        });
+    </script>
+
+</body>
+</html>
